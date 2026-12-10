@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="AUTO.DOSSIER — автомобильный архив с историями, характеристиками и фотогалереями легендарных машин.">
+<meta name="version" content="AUTO-DOSSIER-v5">
+<title>AUTO.DOSSIER — Автомобильный архив · v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e52632;--bg:#08090b;--panel:#111316;--muted:#a4a5a8;--line:#ffffff20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#f5f5f5;font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5;background:#08090bd9;backdrop-filter:blur(16px)}
+.logo{font:700 24px 'Space Grotesk';letter-spacing:1.4px}.logo span{color:var(--red)}
+nav{display:flex;gap:30px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#ddd}
+nav a:hover,.text-link:hover{color:var(--red)}
+.status{font-size:9px;letter-spacing:1.5px;color:#bbb}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px}
+.hero{min-height:calc(100svh - 78px);position:relative;isolation:isolate;overflow:hidden}
+.slides{position:absolute;inset:0;z-index:-2}.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.8s,transform 8s}.slide.active{opacity:1;transform:scale(1)}
+.slides:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,7,.94),rgba(4,5,7,.58) 55%,rgba(4,5,7,.2)),linear-gradient(0deg,#08090b,transparent 52%,rgba(0,0,0,.3))}
+.content{padding:clamp(110px,17vh,165px) 7% 125px;max-width:1200px}
+.eyebrow,.kicker{font-size:10px;letter-spacing:3px;font-weight:800}.eyebrow:before{content:"";display:inline-block;width:34px;height:2px;background:var(--red);vertical-align:middle;margin-right:13px}
+h1{font:700 clamp(62px,10vw,132px)/.92 'Space Grotesk';letter-spacing:-3.5px;margin:30px 0;text-transform:uppercase}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.25px rgba(245,245,245,.88)}
+.intro{max-width:480px;color:#c3c3c5;font-size:14px;line-height:1.9}
+.actions{display:flex;gap:14px;margin-top:34px}
+.btn{position:relative;isolation:isolate;overflow:hidden;padding:15px 22px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid #ffffff55;border-radius:4px;background:#ffffff12;backdrop-filter:blur(18px);transition:.3s;cursor:pointer}
+.btn:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,#ffffff25,transparent 45%,#ffffff08)}
+.btn:hover{transform:translateY(-3px);background:#ffffff24;border-color:#fff9}
+.btn b{font-size:17px;font-weight:400}
+.bottom{position:absolute;bottom:30px;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between}
+.count{font:600 21px 'Space Grotesk';letter-spacing:2px}.count small{font:12px 'DM Sans';color:#aaa}
+.dots{display:flex;gap:8px}.dot{height:3px;width:27px;border:0;background:#ffffff55;cursor:pointer;transition:.3s}.dot.active{width:55px;background:var(--red)}
+.scroll{font-size:9px;letter-spacing:2px;color:#aaa}
+section.catalog{padding:95px 7% 105px;background:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.kicker{color:var(--red);margin-bottom:14px}
+h2{font:700 clamp(40px,5.5vw,68px)/1 'Space Grotesk';text-transform:uppercase;letter-spacing:-1.5px}
+.note{max-width:320px;color:#aaa;font-size:12px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+.tile{height:330px;position:relative;overflow:hidden;background:#17181b;display:block;border:1px solid #ffffff12}
+.tile img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:.8s}
+.tile:hover img{transform:scale(1.08);opacity:1}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e,transparent 68%)}
+.tile-info{position:absolute;z-index:1;bottom:22px;left:23px;right:18px}
+.tile small{color:#ff5963;letter-spacing:2px;font-size:9px;font-weight:800}
+.tile h3{font:700 29px 'Space Grotesk';text-transform:uppercase;margin:6px 0}
+.tile p{font-size:11px;color:#ccc}
+.about{padding:0 7% 100px}.about p{max-width:620px;color:#aaa;line-height:1.9;font-size:13px;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:28px 7%;display:flex;justify-content:space-between;align-items:center;color:#777;font-size:10px;letter-spacing:1px}
+.view{display:none;min-height:calc(100vh - 78px);animation:fade .45s ease both}
+.view.active{display:block}
+.view-wrap{padding:65px 7% 100px}
+.back{display:inline-flex;align-items:center;gap:12px;color:#bbb;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:none;border:0;cursor:pointer;margin-bottom:34px;transition:.25s}
+.back:hover{color:#fff;transform:translateX(-4px)}
+.page-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.page-top .note{max-width:340px}
+.car-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.car-card{background:#101215;border:1px solid #ffffff16;overflow:hidden;cursor:pointer;transition:transform .35s,border-color .35s}
+.car-card:hover{transform:translateY(-6px);border-color:#ffffff55}
+.car-card img{width:100%;height:220px;object-fit:cover;display:block;filter:saturate(.82);transition:.6s}
+.car-card:hover img{filter:saturate(1.05);transform:scale(1.025)}
+.car-info{padding:20px}.car-meta{display:flex;justify-content:space-between;color:var(--red);font-size:9px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.car-info h3{font:700 24px 'Space Grotesk';margin:10px 0 6px}.car-info p{font-size:11px;color:#aaa;line-height:1.7}
+.card-arrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:#ddd}
+.detail-hero{height:min(62vw,560px);min-height:300px;position:relative;overflow:hidden;background:#141619}
+.detail-hero img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82}
+.detail-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090b 0%,transparent 55%),linear-gradient(90deg,#08090b55,transparent)}
+.detail-heading{position:absolute;z-index:1;left:7%;bottom:45px;right:7%}
+.detail-heading .kicker{margin-bottom:12px}.detail-heading h2{font-size:clamp(42px,8vw,92px);max-width:950px}
+.detail-content{padding:5px 7% 100px}
+.detail-lead{display:grid;grid-template-columns:1fr 1fr;gap:55px;padding:30px 0 55px;border-bottom:1px solid var(--line)}
+.detail-lead p{font-size:14px;line-height:1.9;color:#bbb;max-width:650px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spec{padding:18px;background:#111316;border:1px solid #ffffff14}
+.spec small{display:block;color:#888;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.spec strong{font:600 20px 'Space Grotesk'}
+.detail-section{padding:55px 0;border-bottom:1px solid var(--line)}
+.detail-section h3{font:700 27px 'Space Grotesk';text-transform:uppercase;margin-bottom:18px}
+.detail-section p{max-width:800px;color:#aaa;font-size:13px;line-height:1.95}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.fact{padding:20px;background:#111316;border-left:2px solid var(--red);color:#bbb;font-size:12px;line-height:1.8}
+.gallery{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:22px}
+.gallery img{width:100%;height:250px;object-fit:cover;background:#17181b}
+.empty{color:#888;font-size:13px;padding:30px 0}
+
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:70px 76px 50px;backdrop-filter:blur(14px)}
+.lightbox.open{display:flex;animation:fade .22s ease both}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 80px #000}
+.lightbox-close,.lightbox-nav{position:absolute;border:1px solid #ffffff45;background:#ffffff12;color:#fff;backdrop-filter:blur(12px);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:24px;transition:.2s}
+.lightbox-close:hover,.lightbox-nav:hover{background:#ffffff2b}
+.lightbox-close{top:22px;right:22px}.lightbox-prev{left:20px}.lightbox-next{right:20px}
+.lightbox-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#aaa;font-size:11px;letter-spacing:1px}
+.car-card img,#detailHero img,#detailGallery img{cursor:zoom-in}
+@media(max-width:600px){.lightbox{padding:65px 12px 55px}.lightbox-nav{width:38px;height:38px;font-size:20px}.lightbox-prev{left:8px}.lightbox-next{right:8px}.lightbox-close{top:12px;right:12px}}
+
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:800px){header{padding:0 5%}.status{display:none}.content{padding-left:6%;padding-right:6%}section.catalog{padding:75px 6%}.about{padding-left:6%;padding-right:6%}.view-wrap{padding:45px 6% 75px}.car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.car-card img{height:190px}.detail-content{padding-left:6%;padding-right:6%}.detail-heading{left:6%;right:6%}.detail-lead{gap:25px}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){header{height:68px}.logo{font-size:21px}nav{display:none}.hero{min-height:calc(100svh - 68px)}.content{padding-top:145px;padding-bottom:130px}h1{font-size:clamp(55px,14vw,78px);letter-spacing:-2px}.intro{font-size:13px}.actions{flex-direction:column}.btn{max-width:270px}.bottom{left:6%;right:6%}.scroll{display:none}.head,.page-top{display:block}.note{margin-top:17px}.grid{grid-template-columns:1fr}.tile,.tile:first-child{height:245px;grid-column:auto}.car-grid{grid-template-columns:1fr}.car-card img{height:220px}.view-wrap{padding-top:32px}.detail-hero{height:430px}.detail-heading h2{font-size:47px}.detail-lead{grid-template-columns:1fr;gap:25px}.specs{grid-template-columns:1fr 1fr}.spec strong{font-size:17px}.facts{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.gallery img{height:220px}footer{padding:25px 6%;gap:12px;flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* AUTO.DOSSIER v5 — cinematic animation system */
+:root{--motion:cubic-bezier(.16,1,.3,1)}
+.progress-track{position:fixed;top:0;left:0;width:100%;height:2px;background:#ffffff12;z-index:1001}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#8e101a,var(--red),#ff8991);box-shadow:0 0 14px #e5263277}
+header{position:sticky;top:0;transition:background .35s,border-color .35s}
+header.scrolled{background:#08090bf5;border-color:#ffffff35}
+.logo{transition:letter-spacing .4s var(--motion)}.logo:hover{letter-spacing:2.5px}
+.hero .content>*{animation:riseIn .9s var(--motion) both}
+.hero .content .eyebrow{animation-delay:.1s}.hero .content h1{animation-delay:.2s}.hero .content .intro{animation-delay:.32s}.hero .content .actions{animation-delay:.44s}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.slide{will-change:transform,opacity}.slide.active{animation:slowZoom 8s var(--motion) both}
+@keyframes slowZoom{from{transform:scale(1.13)}to{transform:scale(1)}}
+.btn{transition:transform .4s var(--motion),background .3s,border-color .3s,box-shadow .3s}
+.btn:after{content:"";position:absolute;top:-100%;left:-45%;width:25%;height:300%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff40,transparent);transition:left .75s var(--motion)}
+.btn:hover:after{left:130%}.btn:hover{box-shadow:0 12px 34px #0009,0 0 22px #ffffff0d}
+.tile,.car-card{transition:transform .55s var(--motion),border-color .4s,box-shadow .4s}
+.tile:hover,.car-card:hover{box-shadow:0 24px 55px #0009}
+.tile img,.car-card img{transition:transform .9s var(--motion),filter .6s,opacity .6s}
+.tile:hover img{transform:scale(1.09)}.car-card:hover img{transform:scale(1.045)}
+.reveal{opacity:0;transform:translateY(30px);filter:blur(3px);transition:opacity .8s var(--motion),transform .8s var(--motion),filter .8s var(--motion)}
+.reveal.in-view{opacity:1;transform:none;filter:blur(0)}
+.car-card.reveal:nth-child(3n+2),.tile.reveal:nth-child(3n+2){transition-delay:.08s}
+.car-card.reveal:nth-child(3n),.tile.reveal:nth-child(3n){transition-delay:.16s}
+.view.active{animation:pageIn .55s var(--motion) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.detail-hero img{transform:scale(1.035);transition:transform 1.3s var(--motion)}
+#detailView.active .detail-hero img{transform:scale(1)}
+.detail-heading{animation:riseIn .85s .12s both}
+.spec,.fact{transition:transform .35s var(--motion),background .35s,border-color .35s}
+.spec:hover,.fact:hover{transform:translateY(-4px);background:#1a1d21}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery img{transition:transform .6s var(--motion),filter .5s;filter:saturate(.84)}
+.gallery img:hover{transform:scale(1.025);filter:saturate(1.1);z-index:1}
+.gallery-status{font-size:9px;letter-spacing:1.5px;color:#888;margin:18px 0 4px}
+.lightbox{opacity:0;transition:opacity .25s}.lightbox.open{opacity:1}
+.lightbox img{animation:photoAppear .4s var(--motion) both}
+@keyframes photoAppear{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.lightbox-close,.lightbox-nav{transition:transform .25s var(--motion),background .25s}
+.lightbox-close:hover{transform:rotate(90deg)}.lightbox-prev:hover{transform:translateX(-3px)}.lightbox-next:hover{transform:translateX(3px)}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr 1fr;gap:8px}.gallery img{height:155px}.reveal{filter:none;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}.hero .content>*{animation:none!important}.progress-bar{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+<header>
+ <a class="logo" href="#" onclick="showHome();return false">AUTO<span>.</span>DOSSIER</a>
+ <nav><a href="#" onclick="showHome();return false">Главная</a><a href="#archive" onclick="showHome();return true">Архив</a><a href="#about" onclick="showHome();return true">О проекте</a></nav>
+ <div class="status">АВТОМОБИЛЬНЫЙ АРХИВ</div>
+</header>
+
+<main id="homeView" class="view active">
+ <section class="hero" id="home"><div class="slides">
+  <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2200&q=90')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2200&q=90')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=2200&q=90')"></div>
+ </div>
+ <main class="content"><div class="eyebrow">THE AUTOMOTIVE ARCHIVE</div><h1>БОЛЬШЕ,<br><span>ЧЕМ МАШИНЫ.</span></h1><p class="intro">Исследуй легендарные автомобили. Изучай их историю, характеристики и детали. Каждая модель — отдельная история, собранная в одном автомобильном архиве.</p><div class="actions"><a class="btn" href="#archive">Открыть архив <b>↗</b></a><a class="btn" href="#about">О проекте <b>↓</b></a></div></main>
+ <div class="bottom"><div class="count"><b id="number">01</b> <small>/ 04</small></div><div class="dots"><button class="dot active" aria-label="Фото 1"></button><button class="dot" aria-label="Фото 2"></button><button class="dot" aria-label="Фото 3"></button><button class="dot" aria-label="Фото 4"></button></div><div class="scroll">ПРОКРУТИ ВНИЗ　 ━</div></div></section>
+ <section class="catalog" id="archive"><div class="head"><div><div class="kicker">ВЫБЕРИ НАПРАВЛЕНИЕ</div><h2>АРХИВ<br>АВТОМОБИЛЕЙ</h2></div><p class="note">От культовой классики до современных суперкаров. Открой для себя машины, которые оставили след в автомобильной истории.</p></div>
+ <div class="grid">
+  <a class="tile" href="#" onclick="openCategory('sports');return false"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Спортивный автомобиль"><div class="tile-info"><small>01 / PERFORMANCE</small><h3>Спорткары</h3><p>Скорость, технологии и характер.</p></div></a>
+  <a class="tile" href="#" onclick="openCategory('legends');return false"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Классический автомобиль"><div class="tile-info"><small>02 / ICONIC</small><h3>Легенды</h3><p>Модели, которые помнят все.</p></div></a>
+  <a class="tile" href="#" onclick="openCategory('new');return false"><img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=900&q=85" alt="Современный автомобиль"><div class="tile-info"><small>03 / MODERN</small><h3>Новинки</h3><p>Будущее автомобильного мира.</p></div></a>
+ </div></section>
+ <section class="about" id="about"><div class="kicker">О ПРОЕКТЕ</div><h2>У КАЖДОЙ МАШИНЫ<br>ЕСТЬ СВОЯ ИСТОРИЯ.</h2><p>AUTO.DOSSIER — место, где можно изучать реальные автомобили: смотреть фотогалереи, читать обзоры, узнавать технические характеристики и сравнивать модели. Это автомобильный архив, который постоянно пополняется.</p></section>
+ <footer><a class="logo" href="#" onclick="showHome();return false">AUTO<span>.</span>DOSSIER</a><span>THE AUTOMOTIVE ARCHIVE · 2026 · ФОТО: WIKIMEDIA COMMONS</span></footer>
+</main>
+
+<section id="catalogView" class="view">
+ <div class="view-wrap"><button class="back" onclick="showHome()">← НАЗАД НА ГЛАВНУЮ</button>
+  <div class="page-top"><div><div class="kicker" id="categoryKicker">01 / PERFORMANCE</div><h2 id="categoryTitle">СПОРТКАРЫ</h2></div><p class="note" id="categoryDescription"></p></div>
+  <div class="car-grid" id="carGrid"></div>
+ </div>
+ <footer><a class="logo" href="#" onclick="showHome();return false">AUTO<span>.</span>DOSSIER</a><span>THE AUTOMOTIVE ARCHIVE · 2026 · ФОТО: WIKIMEDIA COMMONS</span></footer>
+</section>
+
+<section id="detailView" class="view">
+ <div id="detailHero" class="detail-hero"><img id="detailImage" src="" alt=""><div class="detail-heading"><div class="kicker" id="detailYear"></div><h2 id="detailTitle"></h2></div></div>
+ <div class="detail-content">
+  <button class="back" onclick="backToCatalog()">← ВЕРНУТЬСЯ В КАТАЛОГ</button>
+  <div class="detail-lead"><p id="detailIntro"></p><div class="specs" id="detailSpecs"></div></div>
+  <section class="detail-section"><h3>ИСТОРИЯ МОДЕЛИ</h3><p id="detailHistory"></p></section>
+  <section class="detail-section"><h3>ДИЗАЙН И ИНЖЕНЕРИЯ</h3><p id="detailEngineering"></p></section>
+  <section class="detail-section"><h3>ХАРАКТЕР И НАСЛЕДИЕ</h3><p id="detailLegacy"></p></section>
+  <section class="detail-section"><h3>ИНТЕРЕСНЫЕ ФАКТЫ</h3><div class="facts" id="detailFacts"></div></section>
+  <section class="detail-section"><h3>ФОТОГАЛЕРЕЯ</h3><p class="gallery-status" id="galleryStatus">ЗАГРУЗКА ДОПОЛНИТЕЛЬНЫХ ФОТО…</p><div class="gallery" id="detailGallery"></div></section>
+ </div>
+ <footer><a class="logo" href="#" onclick="showHome();return false">AUTO<span>.</span>DOSSIER</a><span>THE AUTOMOTIVE ARCHIVE · 2026 · ФОТО: WIKIMEDIA COMMONS</span></footer>
+</section>
+
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Просмотр фотографии">
+ <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+ <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Предыдущее фото">‹</button>
+ <img id="lightboxImage" src="" alt="Увеличенная фотография автомобиля">
+ <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Следующее фото">›</button>
+ <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script>
+const commons=(file,w=1400)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${w}`;
+const cars={
+ porsche911:{name:'Porsche 911 GT3 RS',year:'2022 — настоящее время',short:'Трековый спорткар с атмосферным двигателем и развитой аэродинамикой.',image:commons('2023 Porsche 911 GT3 RS.jpg'),gallery:[commons('2023 Porsche 911 GT3 RS Rear HCC23.jpg'),commons('2023 Porsche 911 GT3 RS 2.jpg')],engine:'4.0 л, оппозитный V6',power:'525 л.с.',drive:'Задний',intro:'Porsche 911 GT3 RS создан для тех, кто ценит точность управления и технологии гоночных трасс. Это дорожный автомобиль, в котором аэродинамика играет огромную роль.',history:'Поколение 992 GT3 RS представили в 2022 году. Инженеры Porsche использовали опыт автоспорта: автомобиль получил крупное регулируемое антикрыло, активные аэродинамические элементы и облегчённую конструкцию. Атмосферный двигатель раскручивается до высоких оборотов и работает вместе с быстрой коробкой PDK.',facts:['Активная аэродинамика помогает увеличивать прижимную силу.','Большое заднее антикрыло стало одной из главных особенностей дизайна.','Модель создавалась с большим вниманием к поведению на гоночной трассе.']},
+ ferrariF40:{name:'Ferrari F40',year:'1987–1992',short:'Легендарный среднемоторный суперкар, созданный к сорокалетию Ferrari.',image:commons('1990 Ferrari F40 front.jpg'),gallery:[commons('1990 Ferrari F40 rear.jpg'),commons('F40 interior (10319352826).jpg')],engine:'2.9 л, V8 Twin-Turbo',power:'478 л.с.',drive:'Задний',intro:'Ferrari F40 — один из самых узнаваемых суперкаров конца XX века. Его характер определяют лёгкая конструкция, мощный турбомотор и минималистичный подход к комфорту.',history:'F40 представили в 1987 году в честь сорокалетия компании Ferrari. Это была последняя новая модель, одобренная Энцо Феррари при жизни. Кузов использовал композитные материалы, а интерьер был намеренно простым, чтобы уменьшить массу и сохранить спортивный характер.',facts:['F40 стала последней моделью Ferrari, одобренной Энцо Феррари.','Название связано с сорокалетием марки.','В конструкции широко применялись лёгкие композитные материалы.']},
+ nissanGtr:{name:'Nissan GT-R R35',year:'2007–2025',short:'Японский высокопроизводительный автомобиль с полным приводом и турбированным V6.',image:commons('2009 Nissan GT-R (3076533846).jpg'),gallery:[commons('2009 Nissan GT-R (3076541788).jpg'),commons('2009 Nissan GT-R (3076553538).jpg')],engine:'3.8 л, V6 Twin-Turbo',power:'до 600 л.с. в версии NISMO',drive:'Полный',intro:'Nissan GT-R R35 объединил мощный двигатель, сложную систему полного привода и электронику, помогающую эффективно использовать тягу.',history:'Поколение R35 дебютировало в 2007 году. В отличие от предшественников Skyline GT-R, модель получила собственное имя GT-R. Автомобиль много лет обновлялся: менялись настройки двигателя, подвески, тормозов и салона. Версия NISMO стала наиболее ориентированной на высокие результаты.',facts:['R35 стал самостоятельной моделью, а не версией Skyline.','Двигатель VR38DETT собирается вручную специалистами Takumi.','Система полного привода помогает распределять тягу между осями.']},
+ supra:{name:'Toyota Supra Mk4',year:'1993–2002',short:'Японское спортивное купе, прославившееся двигателем 2JZ и потенциалом для тюнинга.',image:commons('1995 Toyota Supra (77178).jpg'),gallery:[commons('Black Toyota Supra Mark IV rear.JPG'),commons('MKIV Cockpit.JPG')],engine:'3.0 л, рядный 6-цилиндровый',power:'до 330 л.с. (турбо, рынок США)',drive:'Задний',intro:'Четвёртая Toyota Supra стала культовой благодаря прочной конструкции, сбалансированному шасси и двигателю 2JZ-GTE в турбированной версии.',history:'Supra четвёртого поколения появилась в 1993 году. Для неё предлагались атмосферные и турбированные рядные шестицилиндровые двигатели. Модель получила широкую известность в автоспорте, тюнинг-культуре и массовой культуре.',facts:['Турбированная версия оснащалась двигателем 2JZ-GTE.','Для модели предлагалась механическая коробка Getrag на отдельных рынках.','Supra Mk4 стала популярной платформой для тюнинга.']},
+ mercedes300:{name:'Mercedes-Benz 300 SL',year:'1954–1963',short:'Классический спортивный автомобиль с узнаваемыми дверями типа «крыло чайки».',image:commons('MercedesGullwing300Sl.jpg'),gallery:[commons('Mercedes Benz 300SL Gullwing.jpg'),commons('Mercedes-Benz 300 SL Gullwing.jpg')],engine:'3.0 л, рядный 6-цилиндровый',power:'215 л.с. (купе)',drive:'Задний',intro:'Mercedes-Benz 300 SL — одна из важнейших спортивных моделей 1950-х годов. Он сочетает необычный дизайн, инженерные решения и гоночное наследие.',history:'Купе 300 SL представили в 1954 году. Его двери открывались вверх из-за особенностей пространственной рамы. Модель получила механический впрыск топлива — редкое для серийных автомобилей того времени решение.',facts:['Двери получили прозвище Gullwing — «крыло чайки».','Конструкция рамы повлияла на форму дверных проёмов.','Модель была связана с гоночными разработками Mercedes-Benz.']},
+ countach:{name:'Lamborghini Countach',year:'1974–1990',short:'Клиновидный итальянский суперкар, повлиявший на дизайн спортивных автомобилей.',image:commons('1984 Lamborghini Countach.jpg'),gallery:[commons('1990 Lamborghini Countach Rear.jpg'),commons('Lamborghini Countach Interior (40781883903).jpg')],engine:'4.0–5.2 л, V12',power:'от 375 до 455 л.с. в зависимости от версии',drive:'Задний',intro:'Countach стал символом эпохи благодаря резким линиям кузова, низкому силуэту и атмосферному двигателю V12.',history:'Серийное производство Countach началось в 1974 году. Дизайн Марчелло Гандини для Bertone сделал автомобиль одним из самых узнаваемых суперкаров. За годы выпуска модель получила несколько обновлений и более крупные версии двигателя V12.',facts:['Клиновидный дизайн стал визитной карточкой модели.','Двери открываются вверх и вперёд.','Countach выпускался около 16 лет с несколькими модернизациями.']},
+ mclaren750:{name:'McLaren 750S',year:'2023 — настоящее время',short:'Современный лёгкий суперкар с карбоновым шасси и битурбированным V8.',image:commons('2023 McLaren 750S.jpg'),gallery:[commons('2024 McLaren 750S 2.jpg'),commons('Interior of a McLaren 750S (Japanese specification).jpg')],engine:'4.0 л, V8 Twin-Turbo',power:'750 PS',drive:'Задний',intro:'McLaren 750S продолжает философию лёгких среднемоторных суперкаров марки. В центре внимания — низкая масса, отзывчивость и связь водителя с автомобилем.',history:'750S представили в 2023 году как развитие 720S. Автомобиль получил обновлённую аэродинамику, настройки шасси и более мощную силовую установку. В конструкции используется карбоновая монококовая структура.',facts:['Индекс 750S связан с мощностью в метрических лошадиных силах.','В основе конструкции лежит карбоновый монокок.','Модель доступна в кузовах купе и Spider.']},
+ ferrari296:{name:'Ferrari 296 GTB',year:'2021 — настоящее время',short:'Подзаряжаемый гибридный суперкар Ferrari с V6 и электромотором.',image:commons('Ferrari 296 GTB.jpg'),gallery:[commons('Ferrari 296 GTB (7LA-171K) rear.jpg'),commons('Ferrari 296 GTB (7LA-171K) right.jpg')],engine:'3.0 л, V6 Twin-Turbo + электромотор',power:'830 л.с. суммарно',drive:'Задний',intro:'Ferrari 296 GTB открыла новую главу для дорожных спорткаров марки: компактный V6 работает вместе с электромотором, создавая гибридную силовую установку.',history:'296 GTB представили в 2021 году. Это среднемоторный заднеприводный гибридный спорткар. Его силовая установка сочетает турбированный V6 и электромотор, а автомобиль может двигаться на электротяге на небольшом расстоянии.',facts:['296 в названии отсылает к рабочему объёму и числу цилиндров.','GTB означает Gran Turismo Berlinetta.','Модель использует подключаемую гибридную систему.']},
+ taycan:{name:'Porsche Taycan Turbo GT',year:'2024 — настоящее время',short:'Электрический спортивный седан с высокой отдачей и полным приводом.',image:commons('2025 Porsche Taycan Turbo GT - 01.jpg'),gallery:[commons('2025 Porsche Taycan Turbo GT - 02.jpg'),commons('Porsche 9J1.2 Taycan Turbo GT Purple Sky Metallic (3).jpg')],engine:'Электрическая силовая установка',power:'до 1 034 PS в режиме Attack',drive:'Полный',intro:'Taycan Turbo GT показывает спортивную сторону электрической линейки Porsche. Модель сочетает электрическую силовую установку, полный привод и настройки для динамичной езды.',history:'Taycan Turbo GT представили в 2024 году. В этой версии инженеры уделили особое внимание снижению массы, аэродинамике и производительности электрической системы. Для кратковременного максимального ускорения предусмотрен режим Attack.',facts:['Это полностью электрическая модель.','Для снижения массы доступны облегчённые элементы кузова и салона.','У версии есть пакет Weissach с дополнительным акцентом на трек.']},
+
+ porsche918:{name:'Porsche 918 Spyder',year:'2013–2015',short:'Гибридный гиперкар Porsche с атмосферным V8 и двумя электромоторами.',image:commons('2014 Porsche 918 Spyder 1.jpg'),gallery:[commons('Porsche 918 Spyder (50644278501).jpg'),commons('Porsche 918 Spyder (51889371743).jpg')],engine:'4.6 л, V8 + 2 электромотора',power:'887 л.с.',drive:'Полный',intro:'Porsche 918 Spyder — технологичный гибридный гиперкар, сочетающий высокооборотный V8 и электрические моторы.',history:'Модель выпускалась с 2013 по 2015 год ограниченной серией. Карбоновый монокок и гибридная силовая установка помогли совместить высокую динамику с возможностью коротких поездок на электротяге.',facts:['В основе кузова лежит карбоновый монокок.','Силовая установка объединяет V8 и два электромотора.','Модель выпускалась ограниченным тиражом.']},
+ corvetteC8:{name:'Chevrolet Corvette C8',year:'2020 — настоящее время',short:'Американский среднемоторный спорткар нового поколения Corvette.',image:commons('2021 Chevrolet Corvette C8 front.jpg'),gallery:[commons('2021 Chevrolet Corvette C8 rear.jpg'),commons('2021 Chevrolet Corvette C8.jpg')],engine:'6.2 л, V8',power:'от 490 л.с. в версии Stingray',drive:'Задний',intro:'Corvette C8 стал первым серийным Corvette с расположением двигателя за салоном. Такая компоновка изменила характер и пропорции знаменитого американского спорткара.',history:'Восьмое поколение Corvette представили в 2019 году. Серийное производство началось в 2020-м. Перенос двигателя в середину кузова улучшил распределение массы и позволил создать совершенно новый силуэт.',facts:['Это первое серийное поколение Corvette со среднемоторной компоновкой.','Двигатель V8 расположен за пассажирским салоном.','Для C8 предлагались разные версии, включая Stingray и Z06.']},
+ aventador:{name:'Lamborghini Aventador',year:'2011–2022',short:'Флагманский итальянский суперкар с атмосферным двигателем V12.',image:commons('Lamborghini Aventador 2.jpg'),gallery:[commons('Lamborghini Aventador 3.jpg'),commons('Lamborghini Aventador 4.jpg')],engine:'6.5 л, атмосферный V12',power:'от 700 л.с. в ранней версии',drive:'Полный',intro:'Aventador — флагманский суперкар Lamborghini с выразительным клиновидным дизайном и атмосферным двигателем V12.',history:'Aventador дебютировал в 2011 году и сменил Murciélago. За время производства модель получила несколько специальных и обновлённых версий. Выпуск завершился в 2022 году.',facts:['Название Aventador продолжает традицию Lamborghini, связанную с именами быков.','Это один из последних флагманских Lamborghini с атмосферным V12.','За время выпуска появилось несколько специальных версий.']},
+ mustang67:{name:'Ford Mustang 1967',year:'1967–1968',short:'Классический американский маслкар с длинным капотом и мощными V8.',image:commons('1967 Ford Mustang 5.0L.jpg'),gallery:[commons('1967 Ford Mustang 5.0L 1.jpg'),commons('1967 Ford Mustang 5.0L 2.jpg')],engine:'Рядные 6-цилиндровые и V8',power:'Зависит от двигателя и комплектации',drive:'Задний',intro:'Ford Mustang 1967 года получил более крупный кузов и стал одной из самых узнаваемых версий первого поколения.',history:'В 1967 году Mustang обновили: кузов стал шире и длиннее, а линейка двигателей включала несколько вариантов V8. Модель укрепила популярность класса pony car.',facts:['Mustang 1967 года относится к первому поколению.','Покупателям предлагались купе, фастбэк и кабриолет.','Версия Shelby GT500 стала одной из самых известных модификаций.']},
+ bmwM3e30:{name:'BMW M3 E30',year:'1986–1991',short:'Легендарное спортивное купе, созданное с учётом требований автоспорта.',image:commons('1987 BMW M3 1.jpg'),gallery:[commons('BMW M3 E30 (5052796234).jpg'),commons('BMW M3 E30 (52537702145).jpg')],engine:'2.3 л, рядный 4-цилиндровый',power:'от 195 л.с. в дорожной версии',drive:'Задний',intro:'BMW M3 E30 — первая M3. Её разрабатывали с оглядкой на гоночные требования, поэтому дорожная машина получила особую конструкцию кузова и подвески.',history:'Первая BMW M3 появилась в 1986 году. Модель создавалась для омологации гоночного автомобиля и быстро стала успешной в кузовных чемпионатах. Её атмосферный четырёхцилиндровый двигатель отличался высокой отзывчивостью.',facts:['E30 стала первой моделью BMW M3.','Автомобиль создавался с учётом омологации для автоспорта.','Модель добилась заметных успехов в кузовных гонках.']},
+ jaguarEtype:{name:'Jaguar E-Type',year:'1961–1975',short:'Британский классический спорткар, известный элегантным дизайном.',image:commons('1962 Jaguar E-Type EGAL.jpg'),gallery:[commons('Jaguar E Type (140898617).jpeg'),commons('Jaguar E Typ innen.JPG')],engine:'Рядный 6-цилиндровый или V12',power:'Зависит от версии',drive:'Задний',intro:'Jaguar E-Type прославился длинным капотом, плавными линиями кузова и спортивным характером. Он стал одной из дизайнерских икон автомобильной истории.',history:'E-Type представили в 1961 году. За годы выпуска автомобиль несколько раз обновляли, меняя двигатели, салон и детали конструкции. Модель выпускалась в кузовах купе и родстер.',facts:['E-Type дебютировал в 1961 году.','Модель выпускалась как купе и родстер.','Дизайн автомобиля часто приводят как пример классических пропорций спорткара.']},
+ revuelto:{name:'Lamborghini Revuelto',year:'2023 — настоящее время',short:'Гибридный флагман Lamborghini с двигателем V12 и электромоторами.',image:commons('2023 Lamborghini Revuelto 1.jpg'),gallery:[commons('2023 Lamborghini Revuelto 2.jpg'),commons('2023 Lamborghini Revuelto 3.jpg')],engine:'6.5 л, V12 + 3 электромотора',power:'1 015 CV суммарно',drive:'Полный',intro:'Revuelto продолжает традицию флагманских Lamborghini с V12, добавляя к ней современную подключаемую гибридную систему.',history:'Revuelto представили в 2023 году как преемника Aventador. Силовая установка сочетает атмосферный V12 и три электромотора, а новая архитектура рассчитана на электрическую поддержку полного привода.',facts:['Это подключаемый гибрид с атмосферным V12.','В силовой установке используются три электромотора.','Revuelto сменил Aventador в роли флагманской модели.']},
+ amgOne:{name:'Mercedes-AMG One',year:'2022 — настоящее время',short:'Дорожный гиперкар с гибридной силовой установкой, использующей технологии Формулы-1.',image:commons('2022 Mercedes AMG One.jpg'),gallery:[commons('2023 Mercedes AMG One 1.jpg'),commons('2023 Mercedes AMG One 2.jpg')],engine:'1.6 л V6 Turbo + электромоторы',power:'1 063 л.с.',drive:'Полный',intro:'Mercedes-AMG One переносит ряд инженерных решений из Формулы-1 в дорожный автомобиль. Его гибридная силовая установка сочетает турбированный V6 и электрические моторы.',history:'Проект Project One показали в 2017 году, а серийный автомобиль получил имя Mercedes-AMG One. Разработка была сложной из-за необходимости адаптировать гоночную гибридную систему к дорожным условиям.',facts:['Силовая установка вдохновлена технологиями Формулы-1.','Автомобиль использует гибридную систему с турбированным V6.','Модель выпускается ограниченной серией.']},
+ sf90:{name:'Ferrari SF90 Stradale',year:'2019 — настоящее время',short:'Подключаемый гибридный суперкар Ferrari с полным приводом.',image:commons('Ferrari SF90 Stradale (2).jpg'),gallery:[commons('Ferrari SF90 Stradale (2021) (52570203442).jpg'),commons('Ferrari SF90 Stradale (2021) (52570668361).jpg')],engine:'4.0 л, V8 Twin-Turbo + 3 электромотора',power:'1 000 CV суммарно',drive:'Полный',intro:'SF90 Stradale стал первым серийным подключаемым гибридным суперкаром Ferrari. Его силовая установка сочетает битурбированный V8 и три электромотора.',history:'SF90 Stradale представили в 2019 году. Название отсылает к гоночному болиду SF90 и 90-летию Scuderia Ferrari. Гибридная система помогает увеличить мощность и обеспечивает электрический режим движения.',facts:['SF90 Stradale — подключаемый гибрид.','В силовой установке работают три электромотора.','Название связано с гоночной командой Scuderia Ferrari и её историей.']}
+};
+const categories={
+ sports:{title:'СПОРТКАРЫ',kicker:'01 / PERFORMANCE',desc:'Автомобили, созданные ради скорости, точного управления и инженерных решений.',ids:['porsche911','ferrariF40','nissanGtr','porsche918','corvetteC8','aventador']},
+ legends:{title:'ЛЕГЕНДЫ',kicker:'02 / ICONIC',desc:'Модели, которые стали символами своих эпох и навсегда вошли в автомобильную историю.',ids:['supra','mercedes300','countach','mustang67','bmwM3e30','jaguarEtype']},
+ new:{title:'НОВИНКИ',kicker:'03 / MODERN',desc:'Современные спорткары и технологии, которые показывают направление развития индустрии.',ids:['mclaren750','ferrari296','taycan','revuelto','amgOne','sf90']}
+};
+let currentCategory='sports';
+function setView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showHome(){setView('homeView');history.replaceState(null,'',location.pathname+location.search);}
+function openCategory(key){currentCategory=key;const c=categories[key];document.getElementById('categoryTitle').textContent=c.title;document.getElementById('categoryKicker').textContent=c.kicker;document.getElementById('categoryDescription').textContent=c.desc;document.getElementById('carGrid').innerHTML=c.ids.map(id=>{const car=cars[id];return `<article class="car-card" tabindex="0" role="button" aria-label="Открыть досье ${car.name}" onclick="openCar('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCar('${id}')}"><img src="${car.image}" alt="${car.name}" loading="lazy"><div class="car-info"><div class="car-meta"><span>AUTO.DOSSIER</span><span>${car.year.split(' ')[0]}</span></div><h3>${car.name}</h3><p>${car.short}</p><div class="card-arrow"><span>Открыть досье</span><b>↗</b></div></div></article>`}).join('');setView('catalogView');setupReveals();}
+let galleryRequestToken=0;
+function openCar(id){
+ const c=cars[id];
+ document.getElementById('detailImage').src=c.image;
+ document.getElementById('detailImage').alt=c.name;
+ document.getElementById('detailYear').textContent=c.year;
+ document.getElementById('detailTitle').textContent=c.name;
+ document.getElementById('detailIntro').textContent=c.intro;
+ document.getElementById('detailHistory').textContent=c.history;
+ document.getElementById('detailSpecs').innerHTML=[['Двигатель',c.engine],['Мощность',c.power],['Привод',c.drive]].map(s=>`<div class="spec"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
+ document.getElementById('detailFacts').innerHTML=c.facts.map(f=>`<div class="fact">${f}</div>`).join('');
+ document.getElementById('detailEngineering').textContent=`Инженерная концепция ${c.name} строится вокруг силовой установки ${c.engine}. Заявленная мощность — ${c.power}, ведущие колёса — ${c.drive.toLowerCase()}. Эти параметры определяют компоновку, распределение тяги и характер реакции автомобиля. ${c.history}`;
+ document.getElementById('detailLegacy').textContent=`${c.intro} ${c.facts.join(' ')} История этой модели показывает, как инженерные решения и дизайн отражают задачи своего времени. ${c.name} занимает собственное место в развитии автомобильной марки и остаётся интересной благодаря сочетанию технических особенностей и узнаваемого характера.`;
+ const gallery=document.getElementById('detailGallery');
+ gallery.innerHTML=c.gallery.map((src,i)=>`<img src="${src}" alt="${c.name} — фото ${i+1}" loading="lazy">`).join('');
+ document.getElementById('galleryStatus').textContent='ИЩЕМ ЕЩЁ ФОТОГРАФИИ В АРХИВЕ WIKIMEDIA…';
+ setView('detailView');
+ setupReveals();
+ loadMoreCarPhotos(c);
+}
+async function loadMoreCarPhotos(car){
+ const gallery=document.getElementById('detailGallery');
+ const status=document.getElementById('galleryStatus');
+ const token=++galleryRequestToken;
+ try{
+  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch='+encodeURIComponent('"'+car.name+'"')+'&prop=imageinfo&iiprop=url&iiurlwidth=1400&format=json&origin=*';
+  const response=await fetch(api);
+  if(!response.ok)throw new Error('Archive request failed');
+  const data=await response.json();
+  if(token!==galleryRequestToken)return;
+  const words=car.name.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>2);
+  const used=new Set([car.image,...car.gallery].map(x=>x.split('?')[0]));
+  const pages=Object.values(data.query?.pages||{});
+  const extras=pages.filter(page=>{
+   const title=(page.title||'').toLowerCase();
+   return words.some(word=>title.includes(word))&&page.imageinfo?.[0]?.thumburl;
+  }).map(page=>({src:page.imageinfo[0].thumburl,alt:car.name+' — '+page.title.replace(/^File:/,'')}))
+    .filter(item=>{const key=item.src.split('?')[0];if(used.has(key))return false;used.add(key);return true;}).slice(0,8);
+  extras.forEach(item=>{
+   const img=document.createElement('img');
+   img.src=item.src;img.alt=item.alt;img.loading='lazy';img.decoding='async';
+   gallery.appendChild(img);
+  });
+  status.textContent=extras.length?'ДОБАВЛЕНО ФОТО ИЗ WIKIMEDIA COMMONS: '+extras.length:'ПОКАЗАНЫ ОСНОВНЫЕ ФОТОГРАФИИ ЭТОЙ МОДЕЛИ';
+ }catch(e){
+  if(token===galleryRequestToken)status.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ ДОПОЛНИТЕЛЬНЫЕ ФОТО · ОСНОВНАЯ ГАЛЕРЕЯ ДОСТУПНА';
+ }
+}
+function backToCatalog(){openCategory(currentCategory);}
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')],num=document.getElementById('number');let active=0,timer;
+function showSlide(i){active=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===active));dots.forEach((d,n)=>d.classList.toggle('active',n===active));num.textContent=String(active+1).padStart(2,'0');}
+function restartSlides(){clearInterval(timer);timer=setInterval(()=>showSlide(active+1),6500);}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);restartSlides();}));restartSlides();
+
+let revealObserver=null;
+function setupReveals(){
+ const items=document.querySelectorAll('.catalog .head,.tile,.about,.page-top,.car-card,.detail-section,.detail-lead');
+ if(!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('in-view'));return;}
+ if(!revealObserver)revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target);}});
+ },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+ items.forEach(el=>{el.classList.add('reveal');if(!el.classList.contains('in-view'))revealObserver.observe(el);});
+}
+setupReveals();
+const progressBar=document.getElementById('progressBar');
+function updatePageProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progressBar.style.width=(max>0?window.scrollY/max*100:0)+'%';
+ document.querySelector('header').classList.toggle('scrolled',window.scrollY>25);
+}
+window.addEventListener('scroll',updatePageProgress,{passive:true});
+window.addEventListener('resize',updatePageProgress);
+updatePageProgress();
+
+// Увеличение фотографий и перелистывание в галерее.
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const lightboxCaption=document.getElementById('lightboxCaption');
+let lightboxItems=[],lightboxIndex=0,touchStartX=0;
+function showLightboxImage(){
+ const item=lightboxItems[lightboxIndex];
+ if(!item)return;
+ lightboxImage.src=item.src;
+ lightboxCaption.textContent=`${lightboxIndex+1} / ${lightboxItems.length} · ${item.alt||'AUTO.DOSSIER'}`;
+}
+function openLightbox(img){
+ const scope=img.closest('#detailGallery')||img.closest('#detailHero')||img.closest('.car-card');
+ const images=scope ? [...scope.querySelectorAll('img')].filter(x=>x.src) : [img];
+ lightboxItems=images.map(x=>({src:x.src,alt:x.alt}));
+ lightboxIndex=Math.max(0,images.indexOf(img));
+ showLightboxImage();
+ lightbox.classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+ lightbox.classList.remove('open');
+ document.body.style.overflow='';
+ lightboxImage.src='';
+}
+function moveLightbox(step){
+ if(!lightboxItems.length)return;
+ lightboxIndex=(lightboxIndex+step+lightboxItems.length)%lightboxItems.length;
+ showLightboxImage();
+}
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.car-card img,#detailHero img,#detailGallery img');
+ if(img){openLightbox(img);return;}
+});
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click',()=>moveLightbox(-1));
+document.getElementById('lightboxNext').addEventListener('click',()=>moveLightbox(1));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+lightbox.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;},{passive:true});
+lightbox.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45)moveLightbox(delta<0?1:-1);},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(!lightbox.classList.contains('open'))return;
+ if(e.key==='Escape')closeLightbox();
+ if(e.key==='ArrowLeft')moveLightbox(-1);
+ if(e.key==='ArrowRight')moveLightbox(1);
+});
+
+</script>
+</body>
+</html>
